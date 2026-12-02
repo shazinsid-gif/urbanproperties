@@ -80,11 +80,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
-.brand-mark {
-  width: 40px; height: 40px; display: grid; place-items: center;
-  font: 500 1rem/1 var(--serif); letter-spacing: .02em;
-  color: #fff; background: var(--ink); border-radius: 50%;
-}
+.brand-mark { width: 40px; height: auto; flex-shrink: 0; border-radius: 3px; }
 .brand-name { font: 500 1.2rem/1.1 var(--serif); display: flex; flex-direction: column; }
 .brand-name small { font: 400 .78rem/1.4 var(--sans); color: var(--ink-soft); }
 .site-nav { display: flex; align-items: center; gap: 2rem; }
