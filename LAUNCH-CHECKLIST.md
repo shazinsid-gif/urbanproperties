@@ -15,7 +15,7 @@ Search any page for `[` to find the placeholders still waiting for real content.
 - [ ] **Firm details**: team size and fee structure (`about.html`), office hours (`about.html`), founding year (the site says 2004; confirm it).
 - [ ] **RERA numbers**: your agent registration number (footer of every page) and the Project Prados RERA number (`prados.html`, enquiry section).
 - [ ] **Story claims**: the About page says most of your work comes from repeat clients and referrals. Keep it only if true.
-- [ ] **Landmark projects** (`projects.html`): the page says you check title, approvals and the developer's record before taking on a project, and lists four criteria. Confirm these match how you work. To add a project, copy the commented `<article class="project">` block and make a page for it (copy `prados.html` as a starting point).
+- [ ] **Landmark projects menu**: the "Landmark projects" dropdown in the top menu lists each project with its location. To add a project, copy `prados.html` to make its page, then add one line to the `PROJECTS` list near the top of `script.js`. It appears in the menu on every page automatically.
 - [ ] **Email address**: the homepage shows `hello@urbanproperties.in`. Create that mailbox, or change it to the address you want shown.
 
 ### Privacy policy (`privacy.html`)
@@ -41,7 +41,7 @@ How it works: the site's files live in a GitHub repository. Netlify watches that
 
 ### Step 3: Turn on form notifications
 1. In Netlify: *Site configuration → Forms*, and enable form detection if it's off. Then redeploy once.
-2. You'll see three forms: **call-back** (homepage), **prados-enquiry** (Prados page) and **project-interest** (Landmark projects page, for early access to new launches).
+2. You'll see three forms: **call-back** (homepage), **prados-enquiry** (Prados site visits) and **project-interest** (the "Be first to hear about our next landmark project" sign-up on the Prados page).
 3. *Forms → Form notifications → Add notification → Email*, and enter the address that should receive enquiries.
 4. Send a test enquiry from each form on the test address and confirm the email arrives.
    - Spam protection is built in: a hidden "honeypot" field catches most bots.

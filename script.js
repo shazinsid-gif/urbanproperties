@@ -12,6 +12,40 @@ nav.addEventListener('click', (e) => {
   if (e.target.closest('a') && nav.classList.contains('open')) toggle.click();
 });
 
+// ---------- Landmark projects menu ----------
+// To add a project, add one line here. It appears in the menu on every page.
+// "page" is the project's own page (copy prados.html to make a new one).
+const PROJECTS = [
+  { name: 'Project Prados', location: 'Hennur Road, North Bengaluru', page: 'prados.html' }
+];
+
+const dropBtn = document.querySelector('.nav-drop');
+const dropMenu = document.getElementById('projects-menu');
+if (dropBtn && dropMenu) {
+  // Pages served from the site root (like the 404 page) need root-relative links.
+  const root = document.querySelector('.brand')?.getAttribute('href') === '/' ? '/' : '';
+  const here = location.pathname.split('/').pop() || 'index.html';
+  dropMenu.innerHTML = PROJECTS.map((p) =>
+    `<li><a href="${root}${p.page}"${p.page === here ? ' aria-current="page"' : ''}>` +
+    `<span class="dm-name">${p.name}</span><span class="dm-loc">${p.location}</span></a></li>`
+  ).join('');
+
+  const setOpen = (open) => {
+    dropBtn.setAttribute('aria-expanded', open);
+    dropMenu.hidden = !open;
+  };
+  dropBtn.addEventListener('click', () => setOpen(dropBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-group')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !dropMenu.hidden) { setOpen(false); dropBtn.focus(); }
+  });
+  dropBtn.parentElement.addEventListener('focusout', (e) => {
+    if (!dropBtn.parentElement.contains(e.relatedTarget)) setOpen(false);
+  });
+}
+
 // Tabs (WAI-ARIA tabs pattern) — works for every [role="tablist"] on the page
 document.querySelectorAll('[role="tablist"]').forEach((list) => {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
@@ -74,30 +108,38 @@ document.querySelectorAll('[data-enquiry]').forEach((a) => {
   });
 });
 
-// ---------- Enquiry form ----------
+// ---------- Enquiry forms ----------
 // On the live site, enquiries are sent to Netlify Forms (the form tags carry data-netlify="true")
 // and appear in the Netlify dashboard, with email notifications if you switch them on.
 // When previewing on this computer, Netlify isn't available, so the form opens WhatsApp
 // with the enquiry written out instead. Either way, no enquiry is silently lost.
+// Fields are read by their name attribute, so a page can have more than one form.
 const WHATSAPP_NUMBER = '919591461984';
 const IS_LOCAL = ['localhost', '127.0.0.1', '', '[::1]'].includes(location.hostname);
 
-const form = document.getElementById('enquiry');
-if (form) {
+document.querySelectorAll('form[data-netlify]').forEach((form) => {
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('[type="submit"]');
   const label = submit.textContent;
-  const val = (id) => document.getElementById(id)?.value.trim() || '';
+  const field = (name) => form.elements[name];
+  const val = (name) => {
+    const el = field(name);
+    if (!el) return '';
+    return (el instanceof RadioNodeList ? el.value : el.value || '').trim();
+  };
+  const isInterest = form.getAttribute('name') === 'project-interest';
 
   const whatsappLink = (data) => {
     const lines = [
-      'Hello Urban Properties, please call me back.',
+      isInterest
+        ? 'Hello Urban Properties, please tell me about your next landmark project.'
+        : 'Hello Urban Properties, please call me back.',
       `Name: ${data.name}`,
       `Phone: ${data.phone}`,
       data.need && `I want to: ${data.need}`,
       data.plan && `Villa plan: ${data.plan}`,
       data.interest && `Interested in: ${data.interest}`,
-      `Best time to call: ${data.time}`,
+      data.time && `Best time to call: ${data.time}`,
       data.message && `Note: ${data.message}`
     ].filter(Boolean);
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -106,11 +148,11 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const missing = [];
-    ['f-name', 'f-phone'].forEach((id) => {
-      const el = document.getElementById(id);
-      const bad = !el.value.trim() || (id === 'f-phone' && el.value.replace(/\D/g, '').length < 10);
+    ['name', 'phone'].forEach((name) => {
+      const el = field(name);
+      const bad = !el.value.trim() || (name === 'phone' && el.value.replace(/\D/g, '').length < 10);
       el.setAttribute('aria-invalid', bad);
-      if (bad) missing.push(id === 'f-name' ? 'your name' : 'a phone number with at least 10 digits');
+      if (bad) missing.push(name === 'name' ? 'your name' : 'a phone number with at least 10 digits');
     });
     if (missing.length) {
       status.className = 'form-status err';
@@ -119,20 +161,23 @@ if (form) {
     }
 
     const data = {
-      name: val('f-name'),
-      phone: val('f-phone'),
-      need: form.querySelector('input[name="need"]:checked')?.value || '',
-      plan: val('f-plan'),
-      interest: val('f-interest'),
-      time: val('f-time'),
-      message: val('f-msg')
+      name: val('name'),
+      phone: val('phone'),
+      need: val('need'),
+      plan: val('plan'),
+      interest: val('interest'),
+      time: val('time'),
+      message: val('message')
     };
     const slot = data.time.toLowerCase().startsWith('weekend') ? 'weekend' : data.time.split(',')[0].toLowerCase();
+    const sentMessage = isInterest
+      ? "You're registered. We'll call you as soon as our next landmark project is ready to show."
+      : `Request sent. We'll call you in the ${slot} slot within one working day.`;
 
-    if (IS_LOCAL || !form.hasAttribute('data-netlify')) {
+    if (IS_LOCAL) {
       window.open(whatsappLink(data), '_blank', 'noopener');
       status.className = 'form-status ok';
-      status.textContent = 'WhatsApp has opened with your request written out. Press send there and we\'ll call you back.';
+      status.textContent = 'WhatsApp has opened with your details written out. Press send there and we\'ll be in touch.';
       return;
     }
 
@@ -148,14 +193,14 @@ if (form) {
       });
       if (!res.ok) throw new Error(res.status);
       status.className = 'form-status ok';
-      status.textContent = `Request sent. We'll call you in the ${slot} slot within one working day.`;
+      status.textContent = sentMessage;
       form.reset();
     } catch {
       status.className = 'form-status err';
-      status.innerHTML = `Your request didn't go through. <a href="${whatsappLink(data)}" target="_blank" rel="noopener">Send it on WhatsApp instead</a>, or call us on <a href="tel:+919591461984">+91 95914 61984</a>.`;
+      status.innerHTML = `Your details didn't go through. <a href="${whatsappLink(data)}" target="_blank" rel="noopener">Send them on WhatsApp instead</a>, or call us on <a href="tel:+919591461984">+91 95914 61984</a>.`;
     } finally {
       submit.disabled = false;
       submit.textContent = label;
     }
   });
-}
+});

@@ -36,7 +36,10 @@
       <a href="index.html#how">How we work</a>
       <a href="index.html#stories">Client stories</a>
       <a href="listings.html">Properties</a>
-      <a href="projects.html" aria-current="page">Landmark projects</a>
+      <div class="nav-group">
+        <button type="button" class="nav-drop is-current" aria-expanded="false" aria-controls="projects-menu">Landmark projects<svg class="chev" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="drop-menu" id="projects-menu" hidden></ul>
+      </div>
       <a class="btn btn-small" href="#enquire">Book a site visit</a>
     </nav>
   </div>
@@ -47,7 +50,7 @@
   <!-- HERO -->
   <section class="p-hero">
     <div class="wrap">
-      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="projects.html">Landmark projects</a> <span aria-hidden="true">/</span> Project Prados</p>
+      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Landmark projects <span aria-hidden="true">/</span> Project Prados</p>
       <div class="p-hero-head">
         <h1>Project Prados</h1>
         <p class="p-hero-sub">Private villas on Hennur Road, North Bengaluru. Designed around privacy, built with care, and close to everything the north of the city now offers.</p>
@@ -311,6 +314,39 @@
       </form>
     </div>
   </section>
+
+  <!-- EARLY ACCESS TO FUTURE PROJECTS -->
+  <section class="early" id="early-access" aria-labelledby="early-h">
+    <div class="wrap early-grid">
+      <div class="early-copy">
+        <h2 id="early-h" class="h2">Be first to hear about our next landmark project</h2>
+        <p>New launches go to our registered clients first, often before they're advertised anywhere. Leave your details and we'll call you when the next one is ready to show.</p>
+      </div>
+      <form class="interest-form" name="project-interest" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="project-interest">
+        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="e-interest">I'm interested in</label>
+          <select id="e-interest" name="interest">
+            <option>A home to live in</option>
+            <option>An investment</option>
+            <option>Both</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="e-name">Your name</label>
+          <input id="e-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="e-phone">Phone</label>
+          <input id="e-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <button class="btn btn-light" type="submit">Register my interest</button>
+        <p class="form-consent">We'll use these details only to tell you about new projects. See our <a href="privacy.html">privacy policy</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
@@ -330,7 +366,7 @@
       <a href="index.html#stories">Client stories</a>
       <a href="index.html#services">Services</a>
       <a href="listings.html">Properties</a>
-      <a href="projects.html">Landmark projects</a>
+      <a href="prados.html" aria-current="page">Project Prados</a>
       <a href="privacy.html">Privacy policy</a>
     </nav>
     <nav aria-label="Social">
