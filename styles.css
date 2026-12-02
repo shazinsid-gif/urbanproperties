@@ -736,3 +736,8 @@ body.has-shortlist .site-footer { padding-bottom: 6rem; }
 .prados-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .text-link.light { color: #fff; }
 .text-link.light:hover { color: var(--mist); }
+
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.footer-legal p { margin: 0; }
+.credit a { color: #fff; text-underline-offset: 3px; }
+.credit a:hover { color: var(--mist); }
