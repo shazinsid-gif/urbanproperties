@@ -741,3 +741,6 @@ body.has-shortlist .site-footer { padding-bottom: 6rem; }
 .footer-legal p { margin: 0; }
 .credit a { color: #fff; text-underline-offset: 3px; }
 .credit a:hover { color: var(--mist); }
+.credit { flex-basis: 100%; white-space: nowrap; }
+.credit .sep { margin: 0 .6rem; opacity: .5; }
+@media (max-width: 760px) { .credit { white-space: normal; } }
