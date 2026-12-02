@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homes for sale and rent in Bengaluru | Urban Properties</title>
+  <meta name="description" content="Apartments, villas, independent houses and plots for sale and rent in Bengaluru, each visited by Urban Properties and listed with our honest note on what to know.">
+  <link rel="canonical" href="https://www.urbanproperties.in/listings.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#262B30">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Urban Properties">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Homes for sale and rent in Bengaluru | Urban Properties">
+  <meta property="og:description" content="Apartments, villas, independent houses and plots for sale and rent in Bengaluru, each visited by Urban Properties and listed with our honest note on what to know.">
+  <meta property="og:url" content="https://www.urbanproperties.in/listings.html">
+  <meta property="og:image" content="https://www.urbanproperties.in/images/og-listings.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-listings">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="sample-bar" id="sample-bar" hidden>
+  Some listings on this page are samples. Replace them in <code>listings.js</code> before the site goes live.
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Urban Properties, home">
+      <span class="brand-mark" aria-hidden="true">UP</span>
+      <span class="brand-name">Urban Properties<small>Bengaluru, since 2004</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#how">How we work</a>
+      <a href="index.html#stories">Client stories</a>
+      <a href="listings.html" aria-current="page">Properties</a>
+      <a href="prados.html">Project Prados</a>
+      <a class="btn btn-small" href="index.html#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="l-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Properties</p>
+      <div class="l-hero-head">
+        <h1>Homes we're handling now</h1>
+        <p>We have visited every home on this page ourselves, and each one comes with our honest note on it. Many of the homes we sell are never listed, so if you don't see the right one, tell us what you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-filters" aria-label="Filter properties">
+    <div class="wrap">
+      <form class="filters" id="filters">
+        <fieldset class="mode-switch">
+          <legend class="visually-hidden">Looking to</legend>
+          <label><input type="radio" name="mode" value="buy" checked> Buy</label>
+          <label><input type="radio" name="mode" value="rent"> Rent</label>
+        </fieldset>
+        <div class="filter">
+          <label for="fl-area">Neighbourhood</label>
+          <select id="fl-area" name="area"><option value="">All neighbourhoods</option></select>
+        </div>
+        <div class="filter">
+          <label for="fl-type">Type</label>
+          <select id="fl-type" name="type">
+            <option value="">All types</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Independent house</option>
+            <option>Plot</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="fl-beds">Bedrooms</label>
+          <select id="fl-beds" name="beds">
+            <option value="">Any</option>
+            <option value="2">2 or more</option>
+            <option value="3">3 or more</option>
+            <option value="4">4 or more</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="fl-budget">Budget</label>
+          <select id="fl-budget" name="budget"></select>
+        </div>
+        <div class="filter">
+          <label for="fl-sort">Sort by</label>
+          <select id="fl-sort" name="sort">
+            <option value="">Recommended</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="size-desc">Largest first</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="l-results" aria-labelledby="results-count">
+    <div class="wrap">
+      <div class="results-bar">
+        <p id="results-count" role="status" aria-live="polite"></p>
+        <button class="link-btn" type="button" id="reset-filters" hidden>Clear filters</button>
+      </div>
+      <div class="listing-grid" id="listing-grid"></div>
+
+      <div class="empty" id="empty" hidden>
+        <h2>No homes match these filters</h2>
+        <p>Try a wider budget or another neighbourhood. Or send us your brief: most of the homes we sell are found through our network and never reach this page.</p>
+        <div class="empty-actions">
+          <button class="btn btn-ghost" type="button" id="empty-reset">Clear filters</button>
+          <a class="btn" href="index.html#contact">Send us your brief</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offmarket" aria-labelledby="offmarket-h">
+    <div class="wrap offmarket-grid">
+      <h2 id="offmarket-h" class="h2">The best homes rarely get listed</h2>
+      <div>
+        <p>Owners in Sadashivanagar, Lavelle Road and the older parts of Jayanagar often prefer to sell quietly, to buyers we bring them directly. Tell us what you're looking for, and we'll tell you what's available before it's anywhere online.</p>
+        <a class="btn btn-light" href="index.html#contact">Tell us what you're looking for</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Shortlist tray -->
+<aside class="shortlist" id="shortlist" aria-label="Your shortlist" hidden>
+  <div class="wrap shortlist-inner">
+    <p id="shortlist-count"></p>
+    <div class="shortlist-actions">
+      <a class="btn btn-small" id="shortlist-send" target="_blank" rel="noopener">Send shortlist on WhatsApp</a>
+      <button class="link-btn light" type="button" id="shortlist-clear">Clear</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Listing details -->
+<dialog class="detail" id="detail" aria-labelledby="detail-title">
+  <div class="detail-media" id="detail-media"></div>
+  <div class="detail-body">
+    <p class="detail-meta" id="detail-meta"></p>
+    <h2 id="detail-title"></h2>
+    <p class="detail-price" id="detail-price"></p>
+    <dl class="detail-facts" id="detail-facts"></dl>
+    <div class="our-note">
+      <h3>Our note</h3>
+      <p id="detail-note"></p>
+    </div>
+    <ul class="detail-features" id="detail-features"></ul>
+    <div class="detail-actions">
+      <a class="btn" id="detail-ask" target="_blank" rel="noopener">Ask about this home on WhatsApp</a>
+      <button class="btn btn-ghost" type="button" id="detail-shortlist"></button>
+      <a class="text-link" id="detail-link" hidden>See full project page</a>
+    </div>
+  </div>
+  <button class="detail-close" type="button" aria-label="Close details">Close</button>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">Urban Properties</p>
+      <p>Buying, selling, leasing and managing homes in Bengaluru since 2004.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="about.html">About us</a>
+      <a href="index.html#how">How we work</a>
+      <a href="index.html#stories">Client stories</a>
+      <a href="listings.html">Properties</a>
+      <a href="prados.html">Project Prados</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.instagram.com/urbanproperties_blr/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/urban-properties-bangalore/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/people/Urban-Properties/61558067717332/" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2026 Urban Properties. RERA agent registration no. [add number]. Prices and availability change often; please confirm with us before deciding.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="listings.js"></script>
+<script src="listings-page.js"></script>
+</body>
+</html>
