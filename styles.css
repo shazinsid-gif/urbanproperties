@@ -778,3 +778,20 @@ select:not([multiple]) {
   text-overflow: ellipsis;
 }
 select:not([multiple])::-ms-expand { display: none; }
+
+/* ---------- Homepage opening section fits the first screen on laptops and desktops ---------- */
+@media (min-width: 961px) {
+  .hero { padding: 1.25rem 0 2.5rem; }
+  .hero-grid { min-height: calc(100svh - 77px - 3.75rem); }
+  .hero h1 {
+    font-size: clamp(2.1rem, min(4vw, 7vh), 3.9rem);
+    max-width: 17ch; margin-bottom: 1.1rem;
+  }
+  .lede { font-size: clamp(.98rem, 2vh, 1.1rem); line-height: 1.6; margin-bottom: clamp(1.1rem, 3vh, 2rem); }
+  .hero-media > img {
+    aspect-ratio: auto;
+    height: calc(100svh - 77px - 3.75rem);
+    min-height: 380px; max-height: 680px;
+    border-radius: 200px 200px 6px 6px;
+  }
+}
