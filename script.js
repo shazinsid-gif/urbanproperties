@@ -96,6 +96,7 @@ if (form) {
       `Phone: ${data.phone}`,
       data.need && `I want to: ${data.need}`,
       data.plan && `Villa plan: ${data.plan}`,
+      data.interest && `Interested in: ${data.interest}`,
       `Best time to call: ${data.time}`,
       data.message && `Note: ${data.message}`
     ].filter(Boolean);
@@ -122,6 +123,7 @@ if (form) {
       phone: val('f-phone'),
       need: form.querySelector('input[name="need"]:checked')?.value || '',
       plan: val('f-plan'),
+      interest: val('f-interest'),
       time: val('f-time'),
       message: val('f-msg')
     };
