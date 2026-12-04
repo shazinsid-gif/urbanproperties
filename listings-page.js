@@ -131,7 +131,7 @@
     const facts = [l.type, bedsText(l), sizeText(l)].filter(Boolean).join(', ');
     const inactive = l.status === 'Under offer' || l.status === 'Let agreed';
     return `<article class="listing${inactive ? ' is-inactive' : ''}">
-      <button class="listing-open" type="button" data-open="${l.id}" aria-label="View details: ${esc(l.title)}">
+      <button class="listing-open" type="button" data-open="${l.id}" tabindex="-1" aria-hidden="true">
         ${media(l, 'listing-media')}
         ${l.status !== 'Available' ? `<span class="status">${esc(l.status)}</span>` : ''}
       </button>

@@ -414,6 +414,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .results-bar p { margin: 0; font: 500 1.15rem/1.3 var(--serif); }
 
 .listing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.75rem; }
+/* Hold the space while the listings load, so the sections below don't jump */
+.js .listing-grid:empty:not([hidden]) { min-height: 120vh; }
 .listing { display: flex; flex-direction: column; }
 .listing-open { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; overflow: hidden; }
 .listing-media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -426,7 +428,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .np-area { font: 400 clamp(1.8rem, 2.6vw, 2.4rem)/1.05 var(--serif); letter-spacing: -0.01em; }
 .np-note { font-size: .85rem; }
 .status { position: absolute; top: .75rem; left: .75rem; background: var(--paper); color: var(--ink); font-size: .8rem; font-weight: 600; padding: .35rem .65rem; border-radius: 999px; }
-.listing.is-inactive .listing-media { filter: grayscale(.6); opacity: .75; }
+.listing.is-inactive img.listing-media { filter: grayscale(.6); opacity: .75; }
+.listing.is-inactive .no-photo { filter: grayscale(.6); }
 .listing-body { padding-top: 1rem; display: flex; flex-direction: column; flex: 1; }
 .listing-area { font-size: var(--t-sm); color: var(--ink-soft); margin-bottom: .25rem; }
 .listing-title { font: 500 1.25rem/1.25 var(--serif); margin-bottom: .4rem; }
