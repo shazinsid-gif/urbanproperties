@@ -108,6 +108,55 @@ document.querySelectorAll('[data-enquiry]').forEach((a) => {
   });
 });
 
+// ---------- HubSpot forms ----------
+// Each enquiry form on the site can be replaced by a HubSpot form, so every enquiry becomes a
+// contact in HubSpot. To switch one on, create the form in HubSpot (Marketing > Forms), open
+// Share > Embed code, and copy its data-form-id into the matching line below.
+// "region" is the data-region value in that same embed code (for example na1, na2 or eu1).
+// A form whose id is left empty keeps the site's own form.
+const HUBSPOT = {
+  portalId: '248324764',
+  region: 'na2',
+  forms: {
+    'call-back': 'ed120b3a-b6c4-4811-bf83-04f5755dc053',        // homepage: "Tell us what you need"
+    'prados-enquiry': 'ed120b3a-b6c4-4811-bf83-04f5755dc053',   // Prados page: "Book a site visit or ask for prices"
+    'project-interest': ''  // Prados page: "Be first to hear about our next landmark project"
+  }
+};
+
+(() => {
+  const targets = [...document.querySelectorAll('form[name]')]
+    .filter((form) => HUBSPOT.forms[form.getAttribute('name')]);
+  if (!targets.length) return;
+
+  const frames = targets.map((form) => {
+    const frame = document.createElement('div');
+    frame.className = 'hs-form-frame hs-embed' + (form.classList.contains('interest-form') ? ' hs-embed-dark' : '');
+    frame.dataset.region = HUBSPOT.region;
+    frame.dataset.formId = HUBSPOT.forms[form.getAttribute('name')];
+    frame.dataset.portalId = HUBSPOT.portalId;
+    form.before(frame);
+    form.hidden = true;
+    return { form, frame };
+  });
+
+  // If HubSpot can't load (offline, or blocked by an ad blocker), bring back the site's own
+  // form so the visitor can still reach us. Its enquiries go to Netlify or WhatsApp instead.
+  const fallBack = () => frames.forEach(({ form, frame }) => {
+    if (frame.querySelector('iframe')) return;
+    frame.remove();
+    form.hidden = false;
+  });
+
+  const host = HUBSPOT.region === 'na1' ? 'js.hsforms.net' : `js-${HUBSPOT.region}.hsforms.net`;
+  const s = document.createElement('script');
+  s.src = `https://${host}/forms/embed/${HUBSPOT.portalId}.js`;
+  s.defer = true;
+  s.onerror = fallBack;
+  document.head.append(s);
+  setTimeout(fallBack, 10000);
+})();
+
 // ---------- Enquiry forms ----------
 // On the live site, enquiries are sent to Netlify Forms (the form tags carry data-netlify="true")
 // and appear in the Netlify dashboard, with email notifications if you switch them on.
