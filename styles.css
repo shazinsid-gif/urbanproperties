@@ -802,3 +802,8 @@ select:not([multiple])::-ms-expand { display: none; }
 /* HubSpot forms (switched on in script.js). The form's own colours and fonts are set in HubSpot's form editor. */
 .hs-embed { min-height: 420px; }
 .hs-embed-dark { min-height: 260px; background: var(--paper); border-radius: 6px; padding: 1.25rem; }
+
+/* Tighter gap around the enquiry section, and no leftover space once the HubSpot form has loaded or been sent */
+.areas { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+.contact { padding-top: clamp(3rem, 5vw, 4.5rem); }
+.hs-embed:has(iframe) { min-height: 0; }
