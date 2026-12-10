@@ -982,8 +982,9 @@ select:not([multiple])::-ms-expand { display: none; }
 .problem-list dd { margin: 0; color: #B9CFCB; max-width: 56ch; }
 
 .hc-formats { background: var(--stone); }
-.format-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
-.format-tabs button {
+.format-tabs { display: flex; flex-wrap: nowrap; gap: .5rem; margin-bottom: 2rem; overflow-x: auto; scrollbar-width: none; padding: 3px; margin-left: -3px; margin-right: -3px; }
+.format-tabs::-webkit-scrollbar { display: none; }
+.format-tabs button { flex: 1 0 auto; white-space: nowrap;
   font: 500 .95rem/1.2 var(--sans); color: var(--ink); cursor: pointer;
   background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: .65rem 1.05rem;
 }
