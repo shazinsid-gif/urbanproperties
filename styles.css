@@ -785,7 +785,7 @@ select:not([multiple])::-ms-expand { display: none; }
 /* ---------- Homepage opening section fits the first screen on laptops and desktops ---------- */
 @media (min-width: 961px) {
   .hero { padding: 1.25rem 0 2.5rem; }
-  .hero-grid { min-height: calc(100svh - 118px - 3.75rem); }
+  .hero-grid { min-height: calc(100svh - 142px - 3.75rem); }
   .hero h1 {
     font-size: clamp(2.1rem, min(4vw, 7vh), 3.9rem);
     max-width: 17ch; margin-bottom: 1.1rem;
@@ -793,7 +793,7 @@ select:not([multiple])::-ms-expand { display: none; }
   .lede { font-size: clamp(.98rem, 2vh, 1.1rem); line-height: 1.6; margin-bottom: clamp(1.1rem, 3vh, 2rem); }
   .hero-media > img {
     aspect-ratio: auto;
-    height: calc(100svh - 118px - 3.75rem);
+    height: calc(100svh - 142px - 3.75rem);
     min-height: 380px; max-height: 680px;
     border-radius: 200px 200px 6px 6px;
   }
@@ -822,19 +822,37 @@ select:not([multiple])::-ms-expand { display: none; }
 .btn-scrub { background: var(--scrub); border-color: var(--scrub); }
 .btn-scrub:hover { background: var(--scrub-deep); border-color: var(--scrub-deep); }
 
-/* Business switcher above the header, on every page */
-.practice-bar { background: var(--ink); font-size: .85rem; }
-.practice-inner { display: flex; gap: .25rem; }
-.practice-bar a {
-  display: block; padding: .55rem .9rem .5rem; color: #B9BEC3; text-decoration: none;
-  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+/* Business switcher above the header, on every page.
+   A light band with a segmented control, so it stands apart from dark browser chrome.
+   The selected business is filled in its own colour: jacaranda for Homes, scrub teal for Healthcare. */
+.practice-bar { background: var(--stone); border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.practice-inner { display: flex; align-items: center; gap: 1rem; }
+.practice-label { font-size: .85rem; color: var(--ink-soft); }
+.practice-switch {
+  display: inline-flex; gap: .25rem; padding: .25rem;
+  background: #fff; border: 1.5px solid var(--ink); border-radius: 999px;
 }
-.practice-bar a:first-child { margin-left: -.9rem; }
-.practice-bar a span { color: #858C93; }
-.practice-bar a:hover { color: #fff; }
-.practice-bar a.is-active { color: #fff; border-bottom-color: var(--mist); }
-.page-health .practice-bar a.is-active { border-bottom-color: #8FC2BC; }
-@media (max-width: 760px) { .practice-bar a span { display: none; } }
+.practice-bar a {
+  display: inline-flex; align-items: center; gap: 0;
+  padding: .5rem 1.1rem; border-radius: 999px;
+  font: 600 .93rem/1.2 var(--sans); color: var(--ink); text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.practice-bar a::before { content: ""; margin-right: .55rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--jacaranda); flex-shrink: 0; }
+.practice-bar a[href$="healthcare.html"]::before { background: var(--scrub); }
+.practice-bar a span { font-weight: 400; color: var(--ink-soft); margin-left: .3em; }
+.practice-bar a span.pb-long { font-weight: inherit; color: inherit; }
+.practice-bar a:not(.is-active):hover { background: var(--stone); }
+.practice-bar a.is-active { background: var(--jacaranda); color: #fff; }
+.practice-bar a.is-active[href$="healthcare.html"] { background: var(--scrub-deep); }
+.practice-bar a.is-active::before { background: #fff; }
+.practice-bar a.is-active span { color: rgba(255, 255, 255, .8); }
+@media (max-width: 760px) {
+  .practice-label { display: none; }
+  .practice-switch { display: flex; width: 100%; }
+  .practice-bar a { flex: 1; justify-content: center; padding: .55rem .6rem; font-size: .88rem; }
+  .practice-bar a span { display: none; }
+}
 
 /* ---------- Homepage: the two practices ---------- */
 .practices { padding: var(--section) 0; border-top: 1px solid var(--line); }
