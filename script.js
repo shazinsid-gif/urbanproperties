@@ -108,6 +108,14 @@ document.querySelectorAll('[data-enquiry]').forEach((a) => {
   });
 });
 
+// Links like "Tell us about your property" pick the matching option in the healthcare form
+document.querySelectorAll('[data-role]').forEach((a) => {
+  a.addEventListener('click', () => {
+    const radio = [...document.querySelectorAll('input[name="need"]')].find((r) => r.value === a.dataset.role);
+    if (radio) radio.checked = true;
+  });
+});
+
 // ---------- HubSpot forms ----------
 // Each enquiry form on the site can be replaced by a HubSpot form, so every enquiry becomes a
 // contact in HubSpot. To switch one on, create the form in HubSpot (Marketing > Forms), open
@@ -120,7 +128,8 @@ const HUBSPOT = {
   forms: {
     'call-back': 'ed120b3a-b6c4-4811-bf83-04f5755dc053',        // homepage: "Tell us what you need"
     'prados-enquiry': 'ed120b3a-b6c4-4811-bf83-04f5755dc053',   // Prados page: "Book a site visit or ask for prices"
-    'project-interest': ''  // Prados page: "Be first to hear about our next landmark project"
+    'project-interest': '',  // Prados page: "Be first to hear about our next landmark project"
+    'healthcare-enquiry': ''  // Healthcare page: "Planning a hospital, clinic or diagnostic centre?" (use a separate HubSpot form with Organisation and Format fields)
   }
 };
 
@@ -177,15 +186,22 @@ document.querySelectorAll('form[data-netlify]').forEach((form) => {
     return (el instanceof RadioNodeList ? el.value : el.value || '').trim();
   };
   const isInterest = form.getAttribute('name') === 'project-interest';
+  const isHealth = form.getAttribute('name') === 'healthcare-enquiry';
 
   const whatsappLink = (data) => {
     const lines = [
       isInterest
         ? 'Hello Urban Properties, please tell me about your next landmark project.'
-        : 'Hello Urban Properties, please call me back.',
+        : isHealth
+          ? 'Hello Urban Properties, I have a healthcare real estate requirement.'
+          : 'Hello Urban Properties, please call me back.',
       `Name: ${data.name}`,
+      data.organisation && `Organisation: ${data.organisation}`,
       `Phone: ${data.phone}`,
-      data.need && `I want to: ${data.need}`,
+      data.email && `Email: ${data.email}`,
+      data.need && (isHealth ? `I am: ${data.need}` : `I want to: ${data.need}`),
+      data.format && `Format: ${data.format}`,
+      data.area && `Area or size: ${data.area}`,
       data.plan && `Villa plan: ${data.plan}`,
       data.interest && `Interested in: ${data.interest}`,
       data.time && `Best time to call: ${data.time}`,
@@ -211,7 +227,11 @@ document.querySelectorAll('form[data-netlify]').forEach((form) => {
 
     const data = {
       name: val('name'),
+      organisation: val('organisation'),
       phone: val('phone'),
+      email: val('email'),
+      format: val('format'),
+      area: val('area'),
       need: val('need'),
       plan: val('plan'),
       interest: val('interest'),
@@ -221,7 +241,9 @@ document.querySelectorAll('form[data-netlify]').forEach((form) => {
     const slot = data.time.toLowerCase().startsWith('weekend') ? 'weekend' : data.time.split(',')[0].toLowerCase();
     const sentMessage = isInterest
       ? "You're registered. We'll call you as soon as our next landmark project is ready to show."
-      : `Request sent. We'll call you in the ${slot} slot within one working day.`;
+      : isHealth
+        ? "Requirement sent. We'll come back within two working days with a first view of the catchment."
+        : `Request sent. We'll call you in the ${slot} slot within one working day.`;
 
     if (IS_LOCAL) {
       window.open(whatsappLink(data), '_blank', 'noopener');
